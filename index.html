@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>For You ✦ 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --burgundy: #54141d;
+      --burgundy-dark: #3b0d14;
+      --burgundy-soft: #6e222d;
+      --cream: #f8f1e5;
+      --cream-dark: #ede1cd;
+      --ink: #2c1014;
+      --muted: #75484f;
+      --gold: #c9a66b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100dvh;
+      background: radial-gradient(circle at top, #6b1d28 0%, var(--burgundy) 45%, var(--burgundy-dark) 100%);
+      font-family: "DM Sans", sans-serif;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+    }
+
+    .zine-shell {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      background: var(--cream);
+      border-radius: 6px;
+      padding: 28px 22px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 4px 12px rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(110, 34, 45, 0.14);
+      overflow: hidden;
+    }
+
+    .zine-shell::before,
+    .zine-shell::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 10px;
+      background-image: radial-gradient(circle at 10px 0, var(--burgundy) 6px, transparent 6.5px);
+      background-size: 20px 10px;
+      background-repeat: repeat-x;
+      pointer-events: none;
+      opacity: 0.92;
+    }
+    .zine-shell::before { top: -2px; }
+    .zine-shell::after {
+      bottom: -2px;
+      transform: rotate(180deg);
+    }
+
+    .screen {
+      display: none;
+      animation: fadeUp 0.35s ease;
+    }
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    h1, h2, .serif {
+      font-family: "Playfair Display", serif;
+      color: var(--burgundy);
+    }
+
+    .cover-title {
+      font-size: 34px;
+      line-height: 1.08;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .cover-sub {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 19px;
+      text-align: center;
+      color: var(--muted);
+      line-height: 1.4;
+      margin-bottom: 22px;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 16px 0;
+      color: var(--gold);
+      font-size: 12px;
+    }
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: rgba(84, 20, 29, 0.2);
+    }
+
+    .btn-primary {
+      display: block;
+      width: 100%;
+      background: var(--burgundy);
+      color: var(--cream);
+      border: none;
+      border-radius: 999px;
+      padding: 13px 18px;
+      font-family: "DM Sans", sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+    .btn-primary:active { transform: scale(0.97); }
+    .btn-primary:hover { background: var(--burgundy-soft); }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .back-btn {
+      background: transparent;
+      border: 1px solid rgba(84, 20, 29, 0.3);
+      color: var(--burgundy);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .section-tag {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .cover-photo {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid rgba(84, 20, 29, 0.18);
+      margin-bottom: 18px;
+      box-shadow: 0 8px 20px rgba(84, 20, 29, 0.12);
+    }
+
+    .hub-title {
+      font-size: 28px;
+      text-align: center;
+      letter-spacing: 0.06em;
+    }
+
+    .year-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 15px;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      margin: 4px 0 18px;
+    }
+
+    .gift-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .gift-tile {
+      background: var(--burgundy);
+      color: var(--cream);
+      border: none;
+      border-radius: 6px;
+      padding: 20px 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 14px rgba(84, 20, 29, 0.22);
+      transition: transform 0.15s ease;
+    }
+    .gift-tile:active { transform: scale(0.96); }
+    .gift-tile .num {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 14px;
+      color: var(--gold);
+    }
+    .gift-tile .label {
+      font-family: "Playfair Display", serif;
+      font-size: 17px;
+      letter-spacing: 0.03em;
+    }
+    .gift-tile .hint {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.78;
+    }
+
+    .stat-card {
+      background: #fffaf2;
+      border: 1px dashed rgba(84, 20, 29, 0.28);
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .stat-label {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .stat-value {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--burgundy);
+      line-height: 1.25;
+    }
+    .song-list {
+      list-style: none;
+      margin-top: 4px;
+    }
+    .song-list li {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 17px;
+      color: var(--ink);
+      padding: 2px 0;
+    }
+
+    .carousel-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid rgba(84, 20, 29, 0.2);
+      background: var(--cream-dark);
+      margin-bottom: 12px;
+    }
+    .carousel-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(248, 241, 229, 0.88);
+      color: var(--burgundy);
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    .nav-arrow.prev { left: 10px; }
+    .nav-arrow.next { right: 10px; }
+
+    .caption {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 18px;
+      text-align: center;
+      color: var(--burgundy);
+      min-height: 44px;
+      line-height: 1.3;
+    }
+
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 8px;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(84, 20, 29, 0.22);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .dot.active {
+      background: var(--burgundy);
+      transform: scale(1.25);
+    }
+
+    .bucket-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #fffaf2;
+      border: 1px solid rgba(84, 20, 29, 0.16);
+      border-radius: 6px;
+      padding: 12px 13px;
+      margin-bottom: 9px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .bucket-item.done {
+      background: #f1e6d6;
+    }
+    .bucket-item.done .bucket-text {
+      text-decoration: line-through;
+      opacity: 0.65;
+    }
+    .bucket-text {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 18px;
+      color: var(--ink);
+    }
+    .check-box {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      border-radius: 4px;
+      border: 1.5px solid var(--burgundy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      color: var(--cream);
+      background: transparent;
+    }
+    .bucket-item.done .check-box {
+      background: var(--burgundy);
+    }
+
+    .player {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--burgundy);
+      color: var(--cream);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+    .vinyl {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: radial-gradient(circle, var(--cream) 0 18%, var(--gold) 19% 28%, #1e1214 29% 100%);
+      border: 2px solid rgba(248, 241, 229, 0.35);
+    }
+    .vinyl.spinning {
+      animation: spin 4s linear infinite;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .track-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .track-title {
+      font-family: "Playfair Display", serif;
+      font-size: 15px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .track-artist {
+      font-size: 11px;
+      opacity: 0.8;
+    }
+    .play-btn {
+      background: var(--cream);
+      color: var(--burgundy);
+      border: none;
+      border-radius: 50%;
+      width: 34px;
+      height: 34px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .letter-box {
+      background: #fffaf2;
+      border: 1px dashed rgba(84, 20, 29, 0.3);
+      border-radius: 6px;
+      padding: 16px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 18px;
+      line-height: 1.55;
+      color: var(--ink);
+      max-height: 300px;
+      overflow-y: auto;
+    }
+    .letter-box p {
+      margin-bottom: 12px;
+    }
+    .signature {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-size: 19px;
+      color: var(--burgundy);
+      text-align: right;
+      margin-top: 6px;
+    }
+
+    .footer-mark {
+      text-align: center;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(84, 20, 29, 0.45);
+      margin-top: 18px;
+    }
+  </style>
+</head>
+<body>
+  <main class="zine-shell">
+    <!-- COVER SCREEN -->
+    <section id="screen-cover" class="screen active">
+      <p class="eyebrow">A Little Gift For You</p>
+      <h1 class="cover-title">To My Favorite Person</h1>
+      <p class="cover-sub">A small corner of the internet made just for you—heading into 2027 together.</p>
+      <img src="29165_2.jpg" alt="Cover photo" class="cover-photo" />
+      <button class="btn-primary" onclick="showScreen('hub')">Open Your Gifts ✦</button>
+    </section>
+
+    <!-- 2x2 GIFTS HUB -->
+    <section id="screen-hub" class="screen">
+      <p class="eyebrow">Tap Any Card</p>
+      <h2 class="hub-title">GIFTS</h2>
+      <div class="year-row"><span>2</span><span>0</span><span>2</span><span>7</span></div>
+
+      <div class="gift-grid">
+        <button class="gift-tile" onclick="showScreen('wrapped')">
+          <span class="num">01</span>
+          <span class="label">Wrapped</span>
+          <span class="hint">Our Year</span>
+        </button>
+        <button class="gift-tile" onclick="showScreen('highlights')">
+          <span class="num">02</span>
+          <span class="label">Highlights</span>
+          <span class="hint">6 Photos</span>
+        </button>
+        <button class="gift-tile" onclick="showScreen('bucket')">
+          <span class="num">03</span>
+          <span class="label">Bucket List</span>
+          <span class="hint">Next Up</span>
+        </button>
+        <button class="gift-tile" onclick="showScreen('letter')">
+          <span class="num">04</span>
+          <span class="label">Letter</span>
+          <span class="hint">+ Our Song</span>
+        </button>
+      </div>
+
+      <div class="divider">✦</div>
+      <button class="back-btn" style="display:block;margin:0 auto;" onclick="showScreen('cover')">Back to Cover</button>
+    </section>
+
+    <!-- 01: WRAPPED -->
+    <section id="screen-wrapped" class="screen">
+      <div class="top-bar">
+        <button class="back-btn" onclick="showScreen('hub')">← Gifts</button>
+        <span class="section-tag">01 / Wrapped</span>
+      </div>
+      <h2 style="text-align:center;font-size:26px;margin-bottom:14px;">Us, Wrapped</h2>
+
+      <div class="stat-card">
+        <div class="stat-label">Core Memory</div>
+        <div class="stat-value">Every late-night laugh and trip that felt too short</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Phrase of the Year</div>
+        <div class="stat-value">"Wait, tell me everything again"</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Comfort Vibe</div>
+        <div class="stat-value">Good music, random photos &amp; effortless conversations</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Top 3 Songs On Repeat</div>
+        <ul class="song-list">
+          <li>1. Nothing — Bruno Major</li>
+          <li>2. Edit with your song #2</li>
+          <li>3. Edit with your song #3</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 02: HIGHLIGHTS CAROUSEL -->
+    <section id="screen-highlights" class="screen">
+      <div class="top-bar">
+        <button class="back-btn" onclick="showScreen('hub')">← Gifts</button>
+        <span class="section-tag">02 / Highlights</span>
+      </div>
+      <h2 style="text-align:center;font-size:26px;margin-bottom:12px;">Favorite Frames</h2>
+
+      <div class="carousel-frame">
+        <img id="slide-img" src="29165_2.jpg" alt="Highlight" />
+        <button class="nav-arrow prev" onclick="moveSlide(-1)" aria-label="Previous">‹</button>
+        <button class="nav-arrow next" onclick="moveSlide(1)" aria-label="Next">›</button>
+      </div>
+      <p id="slide-caption" class="caption"></p>
+      <div id="dots" class="dots"></div>
+    </section>
+
+    <!-- 03: BUCKET LIST -->
+    <section id="screen-bucket" class="screen">
+      <div class="top-bar">
+        <button class="back-btn" onclick="showScreen('hub')">← Gifts</button>
+        <span class="section-tag">03 / Bucket List</span>
+      </div>
+      <h2 style="text-align:center;font-size:26px;margin-bottom:6px;">2027 Together</h2>
+      <p style="text-align:center;font-size:12px;color:var(--muted);margin-bottom:14px;">Tap any item to check it off</p>
+
+      <div id="bucket-list">
+        <div class="bucket-item" onclick="this.classList.toggle('done')">
+          <span class="bucket-text">Go on another late-night movie date</span>
+          <span class="check-box">✓</span>
+        </div>
+        <div class="bucket-item" onclick="this.classList.toggle('done')">
+          <span class="bucket-text">Take way more blurry candid photos together</span>
+          <span class="check-box">✓</span>
+        </div>
+        <div class="bucket-item" onclick="this.classList.toggle('done')">
+          <span class="bucket-text">Try a new food spot we’ve never been to</span>
+          <span class="check-box">✓</span>
+        </div>
+        <div class="bucket-item" onclick="this.classList.toggle('done')">
+          <span class="bucket-text">Watch a sunset somewhere quiet with snacks</span>
+          <span class="check-box">✓</span>
+        </div>
+        <div class="bucket-item" onclick="this.classList.toggle('done')">
+          <span class="bucket-text">Make it a whole year worth remembering</span>
+          <span class="check-box">✓</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04: LETTER + SONG -->
+    <section id="screen-letter" class="screen">
+      <div class="top-bar">
+        <button class="back-btn" onclick="showScreen('hub')">← Gifts</button>
+        <span class="section-tag">04 / Letter</span>
+      </div>
+      <h2 style="text-align:center;font-size:26px;margin-bottom:12px;">Read With Music</h2>
+
+      <div class="player">
+        <div id="vinyl" class="vinyl"></div>
+        <div class="track-info">
+          <div class="track-title">Nothing</div>
+          <div class="track-artist">Bruno Major (or your song.mp3)</div>
+        </div>
+        <button id="play-btn" class="play-btn" onclick="toggleAudio()">▶</button>
+        <audio id="bg-audio" src="song.mp3" loop></audio>
+      </div>
+
+      <div class="letter-box">
+        <p>Hey you,</p>
+        <p>I wanted to make you something that lasts a little longer than a text—something you can open whenever you want a reminder of how much I appreciate you.</p>
+        <p>Thank you for the laughs, the random photos, the calm moments, and just being completely yourself around me. Every good memory this year has been even better because you were part of it.</p>
+        <p>Here’s to 2027, to more adventures, and to checking off everything on our list together.</p>
+        <div class="signature">— Always yours</div>
+      </div>
+    </section>
+
+    <div class="footer-mark">Made with love ✦ 2027</div>
+  </main>
+
+  <script>
+    const slides = [
+      { src: "29165_2.jpg", caption: "Warm tones and my favorite face." },
+      { src: "42019.jpg", caption: "Mural days and easy fits." },
+      { src: "41333.jpg", caption: "A favorite throwback—still iconic." },
+      { src: "29164_2.jpg", caption: "Proof you’re the funniest person I know." },
+      { src: "26895.jpg", caption: "Double frames, same energy." },
+      { src: "23793.jpg", caption: "Chasing waterfalls into 2027." }
+    ];
+
+    let currentSlide = 0;
+
+    function showScreen(name) {
+      document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
+      document.getElementById("screen-" + name).classList.add("active");
+    }
+
+    function renderSlide() {
+      document.getElementById("slide-img").src = slides[currentSlide].src;
+      document.getElementById("slide-caption").textContent = slides[currentSlide].caption;
+      const dotsEl = document.getElementById("dots");
+      dotsEl.innerHTML = "";
+      slides.forEach((_, idx) => {
+        const dot = document.createElement("span");
+        dot.className = "dot" + (idx === currentSlide ? " active" : "");
+        dot.onclick = () => {
+          currentSlide = idx;
+          renderSlide();
+        };
+        dotsEl.appendChild(dot);
+      });
+    }
+
+    function moveSlide(dir) {
+      currentSlide = (currentSlide + dir + slides.length) % slides.length;
+      renderSlide();
+    }
+
+    function toggleAudio() {
+      const audio = document.getElementById("bg-audio");
+      const btn = document.getElementById("play-btn");
+      const vinyl = document.getElementById("vinyl");
+      if (audio.paused) {
+        audio.play().then(() => {
+          btn.textContent = "❚❚";
+          vinyl.classList.add("spinning");
+        }).catch(() => {
+          alert("Add a song.mp3 file in the same folder as index.html to play music.");
+        });
+      } else {
+        audio.pause();
+        btn.textContent = "▶";
+        vinyl.classList.remove("spinning");
+      }
+    }
+
+    renderSlide();
+  </script>
+</body>
+</html>
