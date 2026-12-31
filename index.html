@@ -476,7 +476,7 @@
       <p class="eyebrow">A Little Gift For You</p>
       <h1 class="cover-title">To My Favorite Person</h1>
       <p class="cover-sub">A small corner of the internet made just for you—heading into 2027 together.</p>
-      <img src="29165_2.jpg" alt="Cover photo" class="cover-photo" />
+      <img src="IMG-20261102-WA0076.jpg" alt="Cover photo" class="cover-photo" />
       <button class="btn-primary" onclick="showScreen('hub')">Open Your Gifts ✦</button>
     </section>
 
@@ -523,11 +523,11 @@
 
       <div class="stat-card">
         <div class="stat-label">Core Memory</div>
-        <div class="stat-value">Every late-night laugh and trip that felt too short</div>
+        <div class="stat-value">Staying up way too late just to read one more message from you, then finally seeing you and wishing time would slow down</div>
       </div>
       <div class="stat-card">
         <div class="stat-label">Phrase of the Year</div>
-        <div class="stat-value">"Wait, tell me everything again"</div>
+        <div class="stat-value">"manadeeeee,sijakuambiaaa nakupendaaaaaa sanaaaaaa"</div>
       </div>
       <div class="stat-card">
         <div class="stat-label">Comfort Vibe</div>
@@ -536,9 +536,9 @@
       <div class="stat-card">
         <div class="stat-label">Top 3 Songs On Repeat</div>
         <ul class="song-list">
-          <li>1. Nothing — Bruno Major</li>
-          <li>2. Edit with your song #2</li>
-          <li>3. Edit with your song #3</li>
+          <li>1. PARTYNEXTDOOR — Only U</li>
+          <li>2. 21 Savage, Summer Walker — prove it</li>
+          <li>3. Lana Del Rey — Sad Girl</li>
         </ul>
       </div>
     </section>
@@ -552,7 +552,7 @@
       <h2 style="text-align:center;font-size:26px;margin-bottom:12px;">Favorite Frames</h2>
 
       <div class="carousel-frame">
-        <img id="slide-img" src="29165_2.jpg" alt="Highlight" />
+        <img id="slide-img" src="IMG-20261102-WA0076.jpg" alt="Highlight" />
         <button class="nav-arrow prev" onclick="moveSlide(-1)" aria-label="Previous">‹</button>
         <button class="nav-arrow next" onclick="moveSlide(1)" aria-label="Next">›</button>
       </div>
@@ -604,11 +604,11 @@
       <div class="player">
         <div id="vinyl" class="vinyl"></div>
         <div class="track-info">
-          <div class="track-title">Nothing</div>
-          <div class="track-artist">Bruno Major (or your song.mp3)</div>
+          <div class="track-title">prove it</div>
+          <div class="track-artist">21 Savage, Summer Walker</div>
         </div>
         <button id="play-btn" class="play-btn" onclick="toggleAudio()">▶</button>
-        <audio id="bg-audio" src="song.mp3" loop></audio>
+        <audio id="bg-audio" src="21%20Savage%2C%20Summer%20Walker%20-%20prove%20it%20%28Official%20Audio%29%20%5Boa8kjoT-MrM%5D.mp3" loop></audio>
       </div>
 
       <div class="letter-box">
@@ -625,12 +625,12 @@
 
   <script>
     const slides = [
-      { src: "29165_2.jpg", caption: "Warm tones and my favorite face." },
-      { src: "42019.jpg", caption: "Mural days and easy fits." },
-      { src: "41333.jpg", caption: "A favorite throwback—still iconic." },
-      { src: "29164_2.jpg", caption: "Proof you’re the funniest person I know." },
-      { src: "26895.jpg", caption: "Double frames, same energy." },
-      { src: "23793.jpg", caption: "Chasing waterfalls into 2027." }
+      { src: "IMG-20261102-WA0076.jpg", caption: "Warm tones and my favorite face." },
+      { src: "IMG_20261121_200112_874.jpg", caption: "Mural days and easy fits." },
+      { src: "IMG_20261203_004641_818.jpg", caption: "A favorite throwback—still iconic." },
+      { src: "IMG_20261203_004642_060_3.jpg", caption: "Proof you’re the funniest person I know." },
+      { src: "IMG_20261225_175320_671.jpg", caption: "Double frames, same energy." },
+      { src: "IMG_20261231_014112_625.jpg", caption: "Chasing waterfalls into 2027." }
     ];
 
     let currentSlide = 0;
@@ -670,7 +670,7 @@
           btn.textContent = "❚❚";
           vinyl.classList.add("spinning");
         }).catch(() => {
-          alert("Add a song.mp3 file in the same folder as index.html to play music.");
+          alert("Could not play the audio file on GitHub Pages. Check that the MP3 is uploaded in the repo root.");
         });
       } else {
         audio.pause();
@@ -683,3 +683,4 @@
   </script>
 </body>
 </html>
+
